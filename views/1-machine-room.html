@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Self-Improving Trading Engine · 여리냥 관제실 1/7</title>
+<link rel="stylesheet" href="app.css" />
+</head>
+<body data-page="1">
+<div class="gridbg" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="1-machine-room.html"><span class="bmark">YR</span><b>여리냥</b><i>에이전트</i></a>
+  <span class="tagline">AI <em>|</em> ALGO TRADING <em>|</em> SYSTEMS</span>
+  <div class="pager"><span class="pnum">01</span><span class="dots"><a class="dot on" href="1-machine-room.html" aria-label="1. Machine Room" title="Machine Room"></a><a class="dot" href="2-inside-the-engine.html" aria-label="2. 6 Layers" title="6 Layers"></a><a class="dot" href="3-trade-memory.html" aria-label="3. Trade Memory" title="Trade Memory"></a><a class="dot" href="4-find-the-cracks.html" aria-label="4. Find the Cracks" title="Find the Cracks"></a><a class="dot" href="5-weakness-to-hypothesis.html" aria-label="5. Weakness → Hypothesis" title="Weakness → Hypothesis"></a><a class="dot" href="6-validation.html" aria-label="6. Validation" title="Validation"></a><a class="dot" href="7-the-loop.html" aria-label="7. The Loop" title="The Loop"></a></span><span class="ptot">/ 07</span></div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Self-Improving<br /><span class="orange">Trading Engine</span></h1>
+    <p class="sub">전략을 한 번 고치고 기도하는 대신 — 스스로 조사하고, 시험하고, 업그레이드하는 50팀 엔진.</p>
+    <div class="herometa">
+      <span class="livepill" id="livePill"><i></i><span id="liveText">LIVE</span></span>
+      <span id="mGen" class="dimtext">마지막 갱신 –</span>
+      <span id="mCycle" class="dimtext">cycle –</span>
+      <span id="mNext" class="dimtext">다음 갱신 –</span>
+      <button id="refreshBtn" class="ghost" type="button">지금 새로고침</button>
+    </div>
+  </section>
+  <div id="dataWarn" class="datawarn" hidden></div>
+
+  <section class="panel hubpanel">
+    <div class="panelhd"><span class="ic">◇</span><h2>The Machine Room</h2>
+      <span class="badge">LIVE LOOP</span></div>
+    <div class="hub" id="hub">
+      <div class="tickcol left" id="tickL" aria-hidden="true"></div>
+      <div class="tickcol right" id="tickR" aria-hidden="true"></div>
+      <svg class="hubring" viewBox="0 0 1000 660" aria-hidden="true">
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3b9bff" stop-opacity=".9"/>
+            <stop offset="55%" stop-color="#22d3ee" stop-opacity=".5"/>
+            <stop offset="100%" stop-color="#ff9a2e" stop-opacity=".9"/>
+          </linearGradient>
+          <filter id="glow"><feGaussianBlur stdDeviation="3.2" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <defs><g id="gearShape"><circle cx="60" cy="60" r="43" fill="none" stroke="rgba(47,127,208,.30)" stroke-width="1" stroke-dasharray="2 7"/><circle cx="60" cy="60" r="38" fill="none" stroke="rgba(47,127,208,.75)" stroke-width="9"/><g fill="rgba(47,127,208,.80)"><rect x="55.4" y="6" width="9.2" height="14" rx="2.4" transform="rotate(0 60 60)"/><rect x="55.4" y="6" width="9.2" height="14" rx="2.4" transform="rotate(30 60 60)"/><rect x="55.4" y="6" width="9.2" height="14" rx="2.4" transform="rotate(60 60 60)"/><rect x="55.4" y="6" width="9.2" height="14" rx="2.4" transform="rotate(90 60 60)"/><rect x="55.4" y="6" width="9.2" height="14" rx="2.4" transform="rotate(120 60 60)"/><rect x="55.4" y="6" width="9.2" height="14" rx="2.4" transform="rotate(150 60 60)"/><rect x="55.4" y="6" width="9.2" height="14" rx="2.4" transform="rotate(180 60 60)"/><rect x="55.4" y="6" width="9.2" height="14" rx="2.4" transform="rotate(210 60 60)"/><rect x="55.4" y="6" width="9.2" height="14" rx="2.4" transform="rotate(240 60 60)"/><rect x="55.4" y="6" width="9.2" height="14" rx="2.4" transform="rotate(270 60 60)"/><rect x="55.4" y="6" width="9.2" height="14" rx="2.4" transform="rotate(300 60 60)"/><rect x="55.4" y="6" width="9.2" height="14" rx="2.4" transform="rotate(330 60 60)"/></g><circle cx="60" cy="60" r="27" fill="none" stroke="rgba(34,211,238,.45)" stroke-width="1.5"/><g stroke="rgba(34,211,238,.30)" stroke-width="1"><line x1="60" y1="60" x2="60" y2="20" transform="rotate(0 60 60)"/><line x1="60" y1="60" x2="60" y2="20" transform="rotate(60 60 60)"/><line x1="60" y1="60" x2="60" y2="20" transform="rotate(120 60 60)"/><line x1="60" y1="60" x2="60" y2="20" transform="rotate(180 60 60)"/><line x1="60" y1="60" x2="60" y2="20" transform="rotate(240 60 60)"/><line x1="60" y1="60" x2="60" y2="20" transform="rotate(300 60 60)"/></g><circle cx="60" cy="60" r="13" fill="rgba(34,211,238,.14)" stroke="rgba(34,211,238,.75)" stroke-width="1.7"/><circle cx="60" cy="60" r="4" fill="rgba(34,211,238,.55)"/></g></defs>
+        <path id="orbitA" d="M500,660 A330,270 0 1,1 500,660" fill="none" stroke="rgba(120,170,255,.18)" stroke-width="1"/>
+        <path id="orbitPath" d="M170,330 A330,272 0 1,1 830,330 A330,272 0 1,1 170,330" fill="none"
+              stroke="url(#ringGrad)" stroke-width="1.6" stroke-dasharray="7 10" opacity=".85" filter="url(#glow)"/>
+        <path d="M215,330 A285,235 0 1,1 785,330 A285,235 0 1,1 215,330" fill="none"
+              stroke="rgba(148,163,184,.12)" stroke-width="1"/>
+        <circle cx="500" cy="330" r="150" fill="rgba(34,211,238,.035)" stroke="rgba(34,211,238,.22)"/>
+        <circle cx="500" cy="330" r="196" fill="none" stroke="rgba(34,211,238,.09)" stroke-dasharray="3 7"/>
+        <circle id="comet" r="4" fill="#22d3ee" opacity=".95" filter="url(#glow)">
+          <animateMotion dur="22s" repeatCount="indefinite"><mpath href="#orbitPath"/></animateMotion>
+        </circle>
+        <circle r="2.4" fill="#ff9a2e" opacity=".9">
+          <animateMotion dur="34s" begin="-12s" repeatCount="indefinite"><mpath href="#orbitPath"/></animateMotion>
+        </circle>
+      </svg>
+      <div class="hubcore" id="hubCore">
+        <div class="gear" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><use href="#gearShape"/></svg>
+        </div>
+        <div class="coretxt"><b id="hubScore">–</b><span id="hubGrade">AI CORE</span></div>
+      </div>
+      <div class="hubnodes" id="hubNodes"></div>
+    </div>
+    <div class="hublabels" aria-hidden="true"><span>TRADE MEMORY</span><i></i><span>EVENT BUS</span>
+      <i></i><span>MODEL REGISTRY</span><i></i><span>FEATURE STORE</span></div>
+    <div class="hubfoot">
+      <span class="engpill" id="engineState">● ENGINE –</span>
+      <span id="engineVer">v –</span>
+      <span id="engineMode">PAPER MODE</span>
+      <span id="engineCycle" class="dimtext">cycle –</span>
+    </div>
+  </section>
+  <section class="panel stepspanel">
+    <div class="panelhd"><span class="ic orange">↻</span><h2>지금 어느 단계인가</h2>
+      <span class="badge" id="loopBadge">6 STEPS</span></div>
+    <ol class="stepstrip" id="stepStrip"></ol>
+    <p class="note" id="loopNote"></p>
+  </section>
+
+  <footer class="takeaway">
+    <span class="tico">◎</span>
+    <div><b>Key Takeaway</b><p>모든 거래가 기록되고, 그 기록이 다음 변경을 만든다. 엔진은 잠들지 않는다.</p></div>
+  </footer>
+</main>
+<nav class="pagenav" aria-label="7개 화면"><div class="navscroll"><a class="chip on" href="1-machine-room.html"><b>1</b><span>Machine Room</span></a><a class="chip" href="2-inside-the-engine.html"><b>2</b><span>6 Layers</span></a><a class="chip" href="3-trade-memory.html"><b>3</b><span>Trade Memory</span></a><a class="chip" href="4-find-the-cracks.html"><b>4</b><span>Find the Cracks</span></a><a class="chip" href="5-weakness-to-hypothesis.html"><b>5</b><span>Weakness → Hypothesis</span></a><a class="chip" href="6-validation.html"><b>6</b><span>Validation</span></a><a class="chip" href="7-the-loop.html"><b>7</b><span>The Loop</span></a></div><a class="roomlink" href="../index.html">관제실 전체 →</a></nav>
+<script src="app.js"></script>
+</body>
+</html>

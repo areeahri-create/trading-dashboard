@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>From Weakness To Hypothesis · 여리냥 관제실 5/7</title>
+<link rel="stylesheet" href="app.css" />
+</head>
+<body data-page="5">
+<div class="gridbg" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="1-machine-room.html"><span class="bmark">YR</span><b>여리냥</b><i>에이전트</i></a>
+  <span class="tagline">AI <em>|</em> ALGO TRADING <em>|</em> SYSTEMS</span>
+  <div class="pager"><span class="pnum">05</span><span class="dots"><a class="dot" href="1-machine-room.html" aria-label="1. Machine Room" title="Machine Room"></a><a class="dot" href="2-inside-the-engine.html" aria-label="2. 6 Layers" title="6 Layers"></a><a class="dot" href="3-trade-memory.html" aria-label="3. Trade Memory" title="Trade Memory"></a><a class="dot" href="4-find-the-cracks.html" aria-label="4. Find the Cracks" title="Find the Cracks"></a><a class="dot on" href="5-weakness-to-hypothesis.html" aria-label="5. Weakness → Hypothesis" title="Weakness → Hypothesis"></a><a class="dot" href="6-validation.html" aria-label="6. Validation" title="Validation"></a><a class="dot" href="7-the-loop.html" aria-label="7. The Loop" title="The Loop"></a></span><span class="ptot">/ 07</span></div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>From Weakness<br /><span class="orange">To Hypothesis</span></h1>
+    <p class="sub">근거는 들어가고, 검증 가능한 변경 1건이 나온다. 추측은 없다.</p>
+    <div class="herometa">
+      <span class="livepill" id="livePill"><i></i><span id="liveText">LIVE</span></span>
+      <span id="mGen" class="dimtext">마지막 갱신 –</span>
+      <span id="mCycle" class="dimtext">cycle –</span>
+      <span id="mNext" class="dimtext">다음 갱신 –</span>
+      <button id="refreshBtn" class="ghost" type="button">지금 새로고침</button>
+    </div>
+  </section>
+  <div id="dataWarn" class="datawarn" hidden></div>
+
+  <section class="panel ticketpick">
+    <div class="panelhd"><span class="ic">🎫</span><h2>약점 티켓</h2>
+      <span class="badge" id="ticketCount">–</span></div>
+    <div class="chips" id="ticketChips"></div>
+  </section>
+  <div class="row2">
+    <section class="panel blue">
+      <div class="panelhd blue"><span class="ic">✧</span><h2>Multi-Agent Research Loop</h2>
+        <span class="badge" id="agentBadge">4 AGENTS</span></div>
+      <div class="agents" id="researchLoop"></div>
+    </section>
+    <section class="panel orange">
+      <div class="panelhd orange"><span class="ic">◎</span><h2>Ticket <span id="ticketId">#</span></h2>
+        <span class="badge" id="ticketSev">–</span></div>
+      <ol class="ticketsteps" id="ticketSteps"></ol>
+    </section>
+  </div>
+  <div class="row2">
+    <section class="panel violet">
+      <div class="panelhd violet"><span class="ic">‹›</span><h2>Strategy Change <small>(실제 티켓 내용)</small></h2>
+        <span class="badge violet" id="changeBadge">DIFF</span></div>
+      <pre class="code diff" id="changeDiff">–</pre>
+    </section>
+    <section class="panel green">
+      <div class="panelhd green"><span class="ic">↻</span><h2>Version Tree</h2>
+        <span class="badge green" id="verBadge">–</span></div>
+      <div class="vtree" id="versionTree"></div>
+    </section>
+  </div>
+
+  <footer class="takeaway">
+    <span class="tico">✎</span>
+    <div><b>Key Takeaway</b><p>에이전트는 추측하지 않는다. 근거를 읽고, 하나를 바꾸고, 증명한다.</p></div>
+  </footer>
+</main>
+<nav class="pagenav" aria-label="7개 화면"><div class="navscroll"><a class="chip" href="1-machine-room.html"><b>1</b><span>Machine Room</span></a><a class="chip" href="2-inside-the-engine.html"><b>2</b><span>6 Layers</span></a><a class="chip" href="3-trade-memory.html"><b>3</b><span>Trade Memory</span></a><a class="chip" href="4-find-the-cracks.html"><b>4</b><span>Find the Cracks</span></a><a class="chip on" href="5-weakness-to-hypothesis.html"><b>5</b><span>Weakness → Hypothesis</span></a><a class="chip" href="6-validation.html"><b>6</b><span>Validation</span></a><a class="chip" href="7-the-loop.html"><b>7</b><span>The Loop</span></a></div><a class="roomlink" href="../index.html">관제실 전체 →</a></nav>
+<script src="app.js"></script>
+</body>
+</html>
