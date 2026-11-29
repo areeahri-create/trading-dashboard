@@ -476,6 +476,7 @@
     // 거래 기록 JSON — 2차 청산이 없으면 선택된 데이터셋(1차 아카이브)의 최근 청산
     var pkRec = pickDS();
     var rec = D.rec || {};
+    var recArchive = false;
     if (!rec.id) {
       var lastTr = (pkRec.ds.trades || []).slice(-1)[0];
       if (lastTr) {
@@ -483,6 +484,7 @@
                 entry: lastTr.en, exit: lastTr.ex, exit_reason: lastTr.x, hold_min: lastTr.h,
                 mae_r: lastTr.mae, mfe_r: lastTr.mfe, r: lastTr.r, pnl: lastTr.p, fees: lastTr.fe,
                 regime: lastTr.rg, entry_reason: lastTr.er, at: lastTr.at, hour: lastTr.hr };
+        recArchive = (pkRec.key === "p1");
       }
     }
     if (SEL) {
@@ -497,7 +499,7 @@
         '<span class="cm">// ' + (SEL ? "이 팀은 청산 기록이 없습니다. 1차·2차 청산 기록이 쌓이면 여기에 실제 JSON이 채워집니다." : "엔진이 청산을 기록하면 여기에 실제 JSON이 채워집니다.") + '</span>');
       if (badge) badge.textContent = "데이터 없음";
     } else {
-      if (badge) badge.textContent = rec.id + " · " + dt(rec.at);
+      if (badge) badge.textContent = rec.id + " · " + dt(rec.at) + (recArchive ? " · 1차 아카이브" : "");
       var rows = [
         ["id", JSON.stringify(rec.id)],
         ["symbol", JSON.stringify(rec.coin)],
