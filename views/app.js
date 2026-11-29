@@ -336,7 +336,9 @@
     var box = $("hubNodes");
     if (!box) return;
     var steps = loopFor();
-    var pos = [[50, 9], [88, 29], [88, 71], [50, 91], [12, 71], [12, 29]];
+    var narrow = window.innerWidth < 780;
+    var pos = narrow ? [[50, 11], [80, 32], [80, 68], [50, 89], [20, 68], [20, 32]]
+                     : [[50, 11], [88, 31], [88, 69], [50, 89], [12, 69], [12, 31]];
     var icons = ["▤", "◇", "⚡", "▮", "✧", "◎"];
     box.innerHTML = steps.slice(0, 6).map(function (s, i) {
       var p = pos[i] || [50, 50];
